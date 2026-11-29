@@ -1,4 +1,4 @@
-# Varhammer — Portable Common Lisp Environment
+# Varhammer — Portable Common Lisp Environment (v1.2.0 "Midnight")
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/varhammer/varhammer?style=flat)
 ![License](https://img.shields.io/github/license/varhammer/varhammer?style=flat)
@@ -6,7 +6,8 @@
 
 > **Emacs 30.2 + SBCL 2.6.0 + SLIME 2.32 + Quicklisp**  
 > Fully offline, USB-ready, no installation required.  
-> Works even without internet (e.g., in regions with limited connectivity).
+> Works even without internet (e.g., in regions with
+> limited connectivity).
 
 ![Portable](https://img.shields.io/badge/Portable-Yes-green?logo=windows)
 ![Offline](https://img.shields.io/badge/Offline-Ready-blue)
@@ -19,7 +20,11 @@
 - ✅ **No admin rights needed**
 - ✅ **No installation** — just extract and run
 - ✅ **No command window** — clean GUI via `run-emacs.exe`
-- ✅ **Preinstalled libraries**: `cl-ppcre`, `bordeaux-threads`, `local-time`
+- ✅ **Three built-in themes**: `varhammer`, `spolsky`,
+  and `batppuccin-mocha`, easily toggleable.
+- ✅ **Clean UI**: Toolbar disabled for a distraction-free look
+- ✅ **Preinstalled libraries**:
+  `cl-ppcre`, `bordeaux-threads`, `local-time`
 - ✅ **Works from USB flash drive**
 - ✅ **Fully offline after initial setup**
 
@@ -27,9 +32,19 @@
 
 ## 🚀 Quick Start
 
-1. Extract `varhammer-portable.zip` to any folder (e.g., `D:\Varhammer\`)
+1. Extract `varhammer-portable.zip` to any folder
+   (e.g., `D:\Varhammer\`)
 2. Double-click **`run-emacs.exe`**
 3. In Emacs, press `M-x slime` to start the REPL
+4. Use Common Lisp with full library support —
+   **no internet required!**
+
+### ⌨️ Essential Key Bindings
+| Shortcut | Action |
+|----------|--------|
+| `C-c s` | Quick launch SLIME REPL |
+| `C-c t` | **Cycle themes**: varhammer → spolsky → mocha |
+| `M-x slime` | Standard SLIME launch |
 
 > 💡 Prefer CLI? Run `run-emacs.bat` (shows console window).
 
@@ -39,8 +54,9 @@
 
 If you want to customize or rebuild Varhammer:
 
-1. Place your builds in `emacs-source/`, `sbcl-source/`, etc.
-2. Run `varhammer-build.bat`
+1. Place your builds in `emacs-source/`, `sbcl-source/`,
+   `themes-source/`, etc.
+2. Run `build-varhammer.ps1` (or `varhammer-build.bat`)
 3. Get your own `varhammer-portable.zip`
 
 ---
@@ -49,22 +65,26 @@ If you want to customize or rebuild Varhammer:
 
 | Component | Version | License | Official Project |
 |----------|--------|--------|------------------|
-| **GNU Emacs** | 30.2 | GPLv3+ | [gnu.org/software/emacs](https://www.gnu.org/software/emacs/) |
-| **SBCL** | 2.6.0 | Public Domain (+ MIT/BSD) | [sbcl.org](https://sbcl.org/) |
-| **SLIME** | 2.32 | GPLv2+ | [github.com/slime/slime](https://github.com/slime/slime) |
-| **Quicklisp** | latest | MIT | [quicklisp.org/beta](https://www.quicklisp.org/beta/) |
-| **cl-ppcre** | — | BSD 2-Clause | [edicl.github.io/cl-ppcre](https://edicl.github.io/cl-ppcre/) |
-| **Bordeaux-Threads** | — | MIT | [github.com/sionescu/bordeaux-threads](https://github.com/sionescu/bordeaux-threads) |
-| **Local-Time** | — | BSD 3-Clause | [github.com/dlowe-net/local-time](https://github.com/dlowe-net/local-time) |
+| **GNU Emacs** | 30.2 | GPLv3+ | [GNU][1] |
+| **SBCL** | 2.6.0 | Public Domain | [SBCL][2] |
+| **SLIME** | 2.32 | GPLv2+ | [GitHub][3] |
+| **Quicklisp** | latest | MIT | [Quicklisp][4] |
+| **cl-ppcre** | — | BSD 2-Clause | [GitHub][5] |
+| **Bordeaux-Threads** | — | MIT | [GitHub][6] |
+| **Local-Time** | — | BSD 3-Clause | [GitHub][7] |
+| **Spolsky Theme** | — | GPLv3+ | [GitHub][8] |
+| **Batppuccin** | — | GPLv3+ | [GitHub][9] |
 
-> 🔍 Full license details: [`THIRD-PARTY-LICENSES.txt`](THIRD-PARTY-LICENSES.txt)
+> 🔍 Full license details: [`THIRD-PARTY-LICENSES.txt`](THIRD-PARTY-LICENSES.txt)  
+> 📜 Version history: [`CHANGELOG.md`](CHANGELOG.md)
 
 ---
 
 ## ⚖️ Licensing
 
-**Varhammer** is free software: you can redistribute it and/or modify  
-it under the terms of the **GNU General Public License v3.0 or later**.
+**Varhammer** is free software: you can redistribute it
+and/or modify it under the terms of the
+**GNU General Public License v3.0 or later**.
 
 This program comes with ABSOLUTELY NO WARRANTY.  
 See the GNU General Public License for more details.
@@ -79,4 +99,16 @@ See the GNU General Public License for more details.
 - **Author**: [@varhammer](https://github.com/varhammer)
 - **Email**: upfire@gmail.com
 
-> ℹ️ This project is not affiliated with GNU, SBCL, Quicklisp, or CL-PPCRE teams.
+> ℹ️ This project is not affiliated with GNU, SBCL,
+> Quicklisp, or CL-PPCRE teams.
+
+<!-- Reference Links for Table -->
+[1]: https://www.gnu.org/software/emacs/
+[2]: https://sbcl.org/
+[3]: https://github.com/slime/slime
+[4]: https://www.quicklisp.org/beta/
+[5]: https://edicl.github.io/cl-ppcre/
+[6]: https://github.com/sionescu/bordeaux-threads
+[7]: https://github.com/dlowe-net/local-time
+[8]: https://github.com/owainlewis/emacs-color-themes
+[9]: https://github.com/bbatsov/batppuccin-emacs
