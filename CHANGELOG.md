@@ -1,25 +1,48 @@
-# Changelog
+Changelog
 
 All notable changes to **varhammer** will be documented in this
 file. varhammer is a portable, offline-ready Common Lisp
 development environment for Windows.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/).
+The format is based on
+[Keep a Changelog](https://keepachangelog.com/).
 Project licensed under **GPLv3+**.
+
+## [1.2.0] — 2026-11-29 — "Midnight"
+
+### Added
+- New theme: `batppuccin-mocha` (a soothing pastel dark theme).
+- Cyclic theme switching: `C-c t` now cycles through
+  `varhammer` → `spolsky` → `batppuccin-mocha` → `varhammer`.
+- Batppuccin infrastructure (`batppuccin.el`) loaded softly to
+  prevent startup errors if missing.
+
+### Changed
+- Disabled the graphical toolbar (`tool-bar-mode`) for a
+  cleaner, distraction-free user interface.
+- Updated `init.el` to strictly maintain the ≤69 characters
+  per line limit, adhering to Emacs Lisp style guides.
 
 ## [1.1.8] — 2026-09-24 — "Midnight"
 
 ### Added
-- Live theme toggle: instantly switch between `varhammer` and `spolsky` (Sublime Text 2-style) themes.
+- Live theme toggle: instantly switch between
+  `varhammer` and `spolsky` (Sublime Text 2-style) themes.
 
 ### Changed
-- Simplified theme toggle keybinding from `C-c t v` to `C-c t` for faster workflow.
-- Localized all `init.el` comments and docstrings to American English for better international compatibility.
+- Simplified theme toggle keybinding from `C-c t v`
+  to `C-c t` for faster workflow.
+- Localized all `init.el` comments and docstrings to
+  American English for better international compatibility.
 
 ### Fixed
-- Eliminated `Invalid read syntax` startup errors caused by encoding issues (removed emojis from `message` calls).
-- Corrected parenthesis balancing in `init.el` to guarantee safe and reliable configuration loading.
-- Ensured stable theme loading via `emacs-startup-hook` without buffer artifacts.
+- Eliminated `Invalid read syntax` startup errors
+  caused by encoding issues (removed emojis from
+  `message` calls).
+- Corrected parenthesis balancing in `init.el` to
+  guarantee safe and reliable configuration loading.
+- Ensured stable theme loading via `emacs-startup-hook`
+  without buffer artifacts.
 
 ## [1.1.0] — 2026-02-02 — "Midnight"
 
@@ -81,5 +104,9 @@ Project licensed under **GPLv3+**.
 
 ---
 
-> ℹ️ "Genesis" established the portable foundation.  
-> "Midnight" refined the visual experience, fixed startup reliability, and added flexible theme toggling for focused Lisp development.
+> ℹ️ **Project Evolution:**
+> "Genesis" (1.0.0) established the portable foundation.  
+> "Midnight" (1.1.x) refined visuals, fixed startup bugs,
+> and added basic theme toggling for focused Lisp development.
+> Version 1.2.0 expanded "Midnight" with the Batppuccin Mocha
+> theme, 3-way cycling, and a distraction-free UI.
