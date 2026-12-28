@@ -1,4 +1,4 @@
-;; init.el — Varhammer 1.2.0 "Midnight" portable dev env:
+;; init.el — Varhammer 1.2.1 "Midnight" portable dev env:
 ;; Emacs 30.2 + SBCL 2.6.0 + SLIME 2.32
 (let* ((init-dir (file-name-directory (or load-file-name
                                           (buffer-file-name)
@@ -124,3 +124,19 @@
   ;; Minimal startup
   (setq inhibit-startup-screen t)
   (setq package-enable-at-startup nil))
+
+(use-package dired
+  :ensure nil
+  :hook (dired-mode . dired-hide-details-mode)
+  :config
+  (require 'dired-x)
+  (setq dired-listing-switches "-alh --group-directories-first"
+        dired-dwim-target t
+        dired-recursive-copies 'always
+        dired-recursive-deletes 'top
+        dired-kill-when-opening-new-dired-buffer t
+        dired-auto-revert-buffer t
+        dired-create-destination-dirs 'ask
+        delete-by-moving-to-trash t
+        wdired-allow-to-change-permissions t
+        ls-lisp-dirs-first t))

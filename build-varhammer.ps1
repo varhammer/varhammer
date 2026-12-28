@@ -1,4 +1,4 @@
-# build-varhammer.ps1 — Varhammer 1.2.0 "Midnight" portable dev env:
+# build-varhammer.ps1 — Varhammer 1.2.1 "Midnight" portable dev env:
 # Emacs 30.2 + SBCL 2.6.0 + SLIME 2.32
 # Fully offline after initial setup — works from USB flash drive
 

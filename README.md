@@ -1,4 +1,4 @@
-# Varhammer — Portable Common Lisp Environment (v1.2.0 "Midnight")
+# Varhammer — Portable Common Lisp Environment (v1.2.1 "Midnight")
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/varhammer/varhammer?style=flat)
 ![License](https://img.shields.io/github/license/varhammer/varhammer?style=flat)
@@ -23,6 +23,9 @@
 - ✅ **Three built-in themes**: `varhammer`, `spolsky`,
   and `batppuccin-mocha`, easily toggleable.
 - ✅ **Clean UI**: Toolbar disabled for a distraction-free look
+- ✅ **Dired**: full file manager inside Emacs — directories
+  first, hidden details, trash-aware deletion, wdired,
+  and `dired-x` extras.
 - ✅ **Preinstalled libraries**:
   `cl-ppcre`, `bordeaux-threads`, `local-time`
 - ✅ **Works from USB flash drive**
@@ -45,8 +48,44 @@
 | `C-c s` | Quick launch SLIME REPL |
 | `C-c t` | **Cycle themes**: varhammer → spolsky → mocha |
 | `M-x slime` | Standard SLIME launch |
+| `C-x d` | Open a directory in Dired |
+| `C-x C-j` | Open the current file's directory in Dired |
 
 > 💡 Prefer CLI? Run `run-emacs.bat` (shows console window).
+
+---
+
+## 📁 Dired (file manager)
+
+Dired turns a directory into an editable buffer — the same keys
+that move through text move through files, and single letters
+copy, rename, delete or run shell commands on marked files.
+
+Highlights of the built-in setup:
+
+- **Directories first** (`ls-lisp-dirs-first t`) — works on
+  Windows without an external `ls.exe`.
+- **Details hidden** by default (`dired-hide-details-mode`);
+  toggle with `(`.
+- **Safe deletion** (`delete-by-moving-to-trash t`) — `D` and
+  `x` send files to the Windows Recycle Bin, not permanently.
+- **`dired-x` extras** — `* .` (mark by extension),
+  `* /` (mark directories), `C-x M-o` (omit mode),
+  `w` / `0 w` (copy name / full path), `M-s f C-s`
+  (isearch on file names).
+- **wdired** (`C-x C-q`) — rename many files by editing text;
+  permissions are editable too
+  (`wdired-allow-to-change-permissions t`).
+- **Two-panel copying** (`dired-dwim-target t`) — prompts
+  suggest the directory of the other Dired window.
+- **Single Dired buffer**
+  (`dired-kill-when-opening-new-dired-buffer t`).
+- **Auto-refresh** (`dired-auto-revert-buffer t`).
+- **Missing destination directories**
+  (`dired-create-destination-dirs 'ask`).
+
+Full key reference: see `CHANGELOG.md` (1.2.1) and the
+Dired manual bundled with Emacs (`C-h i d m dired`).
 
 ---
 

@@ -1,4 +1,4 @@
-Changelog
+# Changelog
 
 All notable changes to **varhammer** will be documented in this
 file. varhammer is a portable, offline-ready Common Lisp
@@ -7,6 +7,55 @@ development environment for Windows.
 The format is based on
 [Keep a Changelog](https://keepachangelog.com/).
 Project licensed under **GPLv3+**.
+
+## [1.2.1] — 2026-12-28 — "Midnight"
+
+### Added
+- New `dired` section in `init.el` (absent in 1.2.0),
+  implemented via `use-package dired` with `:ensure nil`:
+  - `dired-hide-details-mode` enabled on `dired-mode-hook`
+    — permissions, owner, size and date columns are hidden
+    by default; toggle with `(`.
+  - `(require 'dired-x)` — enables `* .` (mark by
+    extension), `* /` (mark directories), `C-x M-o` (omit
+    mode), `w` / `0 w` (copy name / full path),
+    `M-s f C-s` (isearch on file names only),
+    `W` / `E` (open in browser / default application).
+  - `dired-listing-switches` =
+    `"-alh --group-directories-first"` — human-readable
+    sizes, hidden files shown. The GNU flag is ignored by
+    `ls-lisp` on Windows but is kept for compatibility if
+    GNU `ls` is ever used.
+  - `dired-dwim-target t` — copy and rename prompts
+    suggest the directory of the other Dired window.
+  - `dired-recursive-copies 'always` — recursive copies
+    without per-directory confirmation.
+  - `dired-recursive-deletes 'top` — one confirmation per
+    top-level directory.
+  - `dired-kill-when-opening-new-dired-buffer t` — a
+    single Dired buffer instead of one per visited
+    directory.
+  - `dired-auto-revert-buffer t` — refresh the listing
+    when revisiting the buffer.
+  - `dired-create-destination-dirs 'ask` — offer to
+    create missing destination directories.
+  - `delete-by-moving-to-trash t` — `D` and `x` send
+    files to the system Recycle Bin instead of deleting
+    them permanently.
+  - `wdired-allow-to-change-permissions t` — permissions
+    are editable in wdired (`C-x C-q`).
+  - `ls-lisp-dirs-first t` — directories are listed above
+    files via the built-in `ls-lisp`; no external `ls.exe`
+    is required on Windows.
+
+### Verified
+- Dired listing, hidden details, marks, file operations,
+  wdired and dired-x on the Windows portable build.
+- `D` / `x` deletion goes to the Windows Recycle Bin
+  through `system-move-file-to-trash`; the Emacs fallback
+  trash directory `~/.emacs.d/trash` is not created.
+- Directories are sorted above files on Windows via
+  `ls-lisp-dirs-first`.
 
 ## [1.2.0] — 2026-11-29 — "Midnight"
 
@@ -110,3 +159,6 @@ Project licensed under **GPLv3+**.
 > and added basic theme toggling for focused Lisp development.
 > Version 1.2.0 expanded "Midnight" with the Batppuccin Mocha
 > theme, 3-way cycling, and a distraction-free UI.
+> Version 1.2.1 adds a full Dired file manager setup
+> (built-in `dired` + `dired-x`): hidden details,
+> directories first, trash-aware deletion, wdired.
