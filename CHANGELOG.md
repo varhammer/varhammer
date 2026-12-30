@@ -1,24 +1,173 @@
 # Changelog
 
-All notable changes to **varhammer** will be documented in this
+All notable changes to varhammer will be documented in this
 file. varhammer is a portable, offline-ready Common Lisp
 development environment for Windows.
 
 The format is based on
 [Keep a Changelog](https://keepachangelog.com/).
-Project licensed under **GPLv3+**.
+Project licensed under GPLv3+.
+
+## [1.2.2] — 2026-12-30 — "Midnight"
+
+### Added
+
+- Portable root detection via `vh-root`: dynamically
+  determines the Varhammer root folder at load time using
+  `load-file-name` from `run-emacs.bat`, with fallback to
+  `$HOME` and `default-directory`. Sets `default-directory`
+  globally (`setq` + `setq-default`) for new buffers.
+- Full `.emacs.d` containment: `user-emacs-directory`
+  overridden to `<vh-root>/.emacs.d/`. Versioned backups
+  (`backups/`) and auto-saves (`saves/`) stay inside the
+  build and are created automatically on first run
+  (`version-control 'never`, 1 new / 0 old kept).
+- Adaptive frame sizing: `vh-size-frame-one-step-down`
+  resizes and centers the window one step below the
+  current screen resolution (`vh-resolution-steps`: 4K →
+  QHD → FHD → HD+ → HD → 720p), with 120×40 fallback in
+  `default-frame-alist`.
+- Custom frame title (`frame-title-format`):
+  `Varhammer — filename [mode]` for file buffers.
+- Minibuffer history persistence via `savehist-mode`:
+  60-second autosave interval, history stored portably in
+  `.emacs.d/history`.
+- Fido-vertical completion for `C-x C-f`: vertical file
+  and folder list in the bottom minibuffer, 10 prospects
+  (`icomplete-vertical-prospects-height 10`), scroll,
+  auto-resize, and `max-mini-window-height 11`.
+- Portable path helpers `vh-encode-path` /
+  `vh-decode-path` (`REL:` inside `vh-root`, `ABS:`
+  fallback), enabling drive-letter-agnostic persistence.
+- Portable file recency tracking: `.file-recency` stores
+  up to 200 recently worked-on files (`find-file-hook`,
+  `after-save-hook`, saved on `kill-emacs-hook`) in
+  `REL:`/`ABS:` form; stale entries are pruned on load via
+  `seq-filter` + `file-exists-p`.
+- File attributes in completion list: permissions,
+  human-readable size (`file-size-human-readable`) and
+  modification date (`%b %d %H:%M`, C locale) rendered via
+  `affixation-function` and cached in `vh-file-attr-cache`.
+- Dynamic completion directory resolution
+  (`vh-completion-directory`): derives the target folder
+  from `minibuffer-contents`, so properties and sorting
+  update when navigating into other directories.
+- Artifact filtering in completion
+  (`vh-filter-ignored-files`): hides `.fasl`, `.lisp~`,
+  `~`, `.elc`, `.o`, `.exe`, `.dll` (case-insensitive);
+  directories are always kept.
+- Smart candidate sorting (`vh-sort-file-candidates`):
+  recent files first (`.file-recency` + `file-name-history`
+  fallback), then case-insensitive alphabetical; installed
+  via `icomplete-minibuffer-setup-hook`.
+- Last working directory persistence: `.last-dir` stores
+  the last directory in `REL:`/`ABS:` form and restores it
+  silently on `emacs-startup-hook` if it still exists.
+- Custom application icon `varhammer.ico` in
+  `root-metadata/`: letter V on deep blue background
+  (#1B2845), full 16–256 multi-size ICO set replacing the
+  default AutoHotkey icon in `run-emacs.exe`.
+
+### Changed
+
+- Version bumped from 1.2.1 to 1.2.2.
+- Explicitly required `cl-lib` and `seq` for `cl-find-if`,
+  `cl-loop`, `seq-remove`, `seq-find`.
+- Root directory detection moved from inline `let*` to
+  top-level `defvar vh-root`.
+- SLIME and themes paths resolved relative to `vh-root`.
+- Theme loading deferred to `emacs-startup-hook` to avoid
+  visual artifacts.
+- `varhammer` theme: `green` (`#9CEC5B`) unified for
+  function names, prompts, file sizes, `*Process List*`
+  buffer names and links; `link-visited` uses muted blue
+  (`#335C81`) with underline.
+- `vh-install-file-completion-overrides` registered only
+  via `icomplete-minibuffer-setup-hook` (redundant direct
+  call removed).
+- `vh-restore-last-dir` no longer emits a message, keeping
+  startup hints (`Start Lisp: ...`, `Font: ...`) intact.
+- Dired: added `dired-omit-mode` on `dired-mode-hook` and
+  `.lisp~` to `dired-omit-extensions`.
+- Strict ≤69 characters per line enforced across
+  `init.el` and `varhammer-theme.el`.
+
+### Fixed
+
+- Backspace in fido/icomplete minibuffer now deletes
+  characters (`DEL` rebound to `backward-delete-char`);
+  `normal-erase-is-backspace-mode` enabled on GUI frames.
+- Aligned file-property columns in fido-vertical:
+  removed duplicate manual padding (completion UI already
+  pads candidates to max width).
+- Missing properties when navigating to another directory
+  in `C-x C-f` (fixed by `vh-completion-directory` using
+  `minibuffer-contents` instead of stale
+  `default-directory`).
+- Candidate order no longer sorted by filename length:
+  recency + alphabetical sorting applied reliably in
+  minibuffer sessions.
+- Case-insensitive suffix matching for ignored
+  extensions on Windows.
+- Startup safety on clean install: missing
+  `.emacs.d/backups/` and `.emacs.d/saves/` directories
+  are created automatically; absent `.last-dir` /
+  `.file-recency` files are handled gracefully.
+
+### Verified
+
+- Clean first run without `.last-dir`, `.file-recency`,
+  `history` or backup/save folders.
+- Portable root detection on USB drives with varying
+  letters (D:, E:, F:) and paths containing spaces.
+- Relative (`REL:`) restoration of last directory and
+  recency list across drive-letter changes.
+- Frame centering and step-down sizing on 4K/QHD/FHD/HD+
+  resolutions.
+- File attributes and recency sorting in fido-vertical
+  when switching between `c:/ltst/`, `c:/test/` and other
+  folders; ignored artifacts hidden.
+- Last working directory restored after restart without
+  clobbering startup messages.
+- File attributes displayed correctly for local paths;
+  size and prompt colors unified in green.
+- Balanced parentheses and clean UTF-8 syntax verified
+  via `check-parens` and full startup after edits.
+
+### Theme additions (varhammer-theme.el)
+
+- `minibuffer-prompt`: prompts in the minibuffer
+  (`Find file:`, `M-x`, `1/153` counter, etc.) rendered
+  in green (`#9CEC5B`).
+- `process-menu-buffer`: buffer names in `*Process List*`
+  rendered in green.
+- `link`: clickable links are green with underline.
+- `link-visited`: visited links are muted blue
+  (`#335C81`) with underline.
+- `font-lock-constant-face`: file sizes shown in
+  fido-vertical and Dired are green.
+- `completions-annotations`, `completions-common-part`,
+  `completions-first-difference`: readable completion
+  metadata (cyan) and match highlighting (magenta).
+- `icomplete-selected-match`: highlighted active
+  candidate in vertical completion.
+- `shadow`: muted `blue-alt` for secondary text.
+- Improved contrast for `isearch`, `lazy-highlight`,
+  `show-paren-match` and `show-paren-mismatch` using dark
+  theme background instead of white.
 
 ## [1.2.1] — 2026-12-28 — "Midnight"
 
 ### Added
+
 - New `dired` section in `init.el` (absent in 1.2.0),
   implemented via `use-package dired` with `:ensure nil`:
   - `dired-hide-details-mode` enabled on `dired-mode-hook`
     — permissions, owner, size and date columns are hidden
     by default; toggle with `(`.
   - `(require 'dired-x)` — enables `* .` (mark by
-    extension), `* /` (mark directories), `C-x M-o` (omit
-    mode), `w` / `0 w` (copy name / full path),
+    extension), `* /` (mark directories), `C-x M-o`
+    (omit mode), `w` / `0 w` (copy name / full path),
     `M-s f C-s` (isearch on file names only),
     `W` / `E` (open in browser / default application).
   - `dired-listing-switches` =
@@ -49,6 +198,7 @@ Project licensed under **GPLv3+**.
     is required on Windows.
 
 ### Verified
+
 - Dired listing, hidden details, marks, file operations,
   wdired and dired-x on the Windows portable build.
 - `D` / `x` deletion goes to the Windows Recycle Bin
@@ -60,34 +210,41 @@ Project licensed under **GPLv3+**.
 ## [1.2.0] — 2026-11-29 — "Midnight"
 
 ### Added
-- New theme: `batppuccin-mocha` (a soothing pastel dark theme).
+
+- New theme: `batppuccin-mocha` (a soothing pastel dark
+  theme).
 - Cyclic theme switching: `C-c t` now cycles through
-  `varhammer` → `spolsky` → `batppuccin-mocha` → `varhammer`.
-- Batppuccin infrastructure (`batppuccin.el`) loaded softly to
-  prevent startup errors if missing.
+  `varhammer` → `spolsky` → `batppuccin-mocha` →
+  `varhammer`.
+- Batppuccin infrastructure (`batppuccin.el`) loaded
+  softly to prevent startup errors if missing.
 
 ### Changed
+
 - Disabled the graphical toolbar (`tool-bar-mode`) for a
   cleaner, distraction-free user interface.
-- Updated `init.el` to strictly maintain the ≤69 characters
-  per line limit, adhering to Emacs Lisp style guides.
+- Updated `init.el` to strictly maintain the ≤69
+  characters per line limit.
 
 ## [1.1.8] — 2026-09-24 — "Midnight"
 
 ### Added
-- Live theme toggle: instantly switch between
-  `varhammer` and `spolsky` (Sublime Text 2-style) themes.
+
+- Live theme toggle: instantly switch between `varhammer`
+  and `spolsky` (Sublime Text 2-style) themes.
 
 ### Changed
-- Simplified theme toggle keybinding from `C-c t v`
-  to `C-c t` for faster workflow.
+
+- Simplified theme toggle keybinding from `C-c t v` to
+  `C-c t` for faster workflow.
 - Localized all `init.el` comments and docstrings to
   American English for better international compatibility.
 
 ### Fixed
-- Eliminated `Invalid read syntax` startup errors
-  caused by encoding issues (removed emojis from
-  `message` calls).
+
+- Eliminated `Invalid read syntax` startup errors caused
+  by encoding issues (removed emojis from `message`
+  calls).
 - Corrected parenthesis balancing in `init.el` to
   guarantee safe and reliable configuration loading.
 - Ensured stable theme loading via `emacs-startup-hook`
@@ -96,69 +253,93 @@ Project licensed under **GPLv3+**.
 ## [1.1.0] — 2026-02-02 — "Midnight"
 
 ### Added
+
 - Custom `varhammer` theme ("Midnight"):
   - Deep blue background (#1B2845) for reduced eye strain
   - Vibrant syntax accents: magenta (keywords), green
     (functions), cyan (strings)
   - Optimized for bracket-heavy Lisp development
-- Font fallback chain for portability:
-  - Cascadia Code → Noto Mono → Courier New (all 14pt)
-  - Regular weight prioritized for long-session comfort
-- REPL welcome message showing environment details on connect
+- Font fallback chain for portability: Cascadia Code →
+  Noto Mono → Courier New (all 14pt). Regular weight
+  prioritized for long-session comfort.
+- REPL welcome message showing environment details on
+  connect.
 - Keybindings for workflow acceleration:
   - `C-c s` — launch SLIME REPL instantly
-  - `C-c t v` — toggle varhammer theme *(deprecated in 1.1.8)*
+  - `C-c t v` — toggle varhammer theme (deprecated in
+    1.1.8)
 - Startup UX improvements:
   - Clean echo area messages without buffer artifacts
   - Friendly first-start reminder for new users
 
 ### Changed
-- All configuration lines strictly ≤69 characters (Emacs
-  Lisp style guide compliance)
-- Theme loading moved to `emacs-startup-hook` for smoother
-  visual initialization
+
+- Enforce strict 69-character line limit across all
+  configuration files.
+- Theme loading moved to `emacs-startup-hook` for
+  smoother visual initialization.
 - Font selection now happens after frame creation (avoids
-  fallback to Courier New on slow machines)
+  fallback to Courier New on slow machines).
 
 ### Fixed
-- Eliminated "Beginning of buffer" artifacts during startup
-- Corrected indentation in multi-line face definitions
-- Resolved font-family detection edge cases on clean Windows
-  installs
+
+- Eliminated "Beginning of buffer" artifacts during
+  startup.
+- Corrected indentation in multi-line face definitions.
+- Resolved font-family detection edge cases on clean
+  Windows installs.
 
 ## [1.0.0] — 2025-12-15 — "Genesis"
 
 ### Added
+
 - Portable Common Lisp environment for Windows:
   - GNU Emacs 30.2 (GUI launcher without console window)
   - SBCL 2.6.0 (fully self-contained binary)
   - SLIME 2.32 (local build, internet-independent)
-  - Quicklisp with preinstalled libraries:
-    * cl-ppcre (regex)
-    * bordeaux-threads (concurrency)
-    * local-time (date/time)
+- Quicklisp with preinstalled libraries:
+  - `cl-ppcre` (regex)
+  - `bordeaux-threads` (concurrency)
+  - `local-time` (date/time)
 - Dual launchers:
   - `run-emacs.exe` — silent GUI mode
   - `run-emacs.bat` — CLI mode with console
-- Automatic build system (`build-varhammer.ps1`)
+- Automatic build system (`build-varhammer.ps1`).
 - Full license compliance (GPLv3+ project + third-party
-  attributions)
-- USB-portable design (works from any drive letter,
-  no registry writes)
+  attributions).
+- USB-portable design (works from any drive letter, no
+  registry writes).
 
-### Known Limitations (all versions)
-- Windows-only (NTFS file system required)
-- Offline operation requires preinstalled libraries
-- Not tested on Windows versions older than 10
+## Known Limitations (all versions)
 
----
+- Windows-only (NTFS file system required).
+- Offline operation requires preinstalled libraries.
+- Not tested on Windows versions older than 10.
+- Paths containing spaces or parentheses (e.g.
+  `varhammer-portable (11)`) can break external process
+  spawning (`start-process` / `cmdproxy.exe`); unpack into
+  a clean path such as `E:\varhammer\`.
+- `ABS:` recency/last-dir entries outside the portable
+  build depend on the host machine's local paths and are
+  skipped automatically if missing.
 
-> ℹ️ **Project Evolution:**
-> "Genesis" (1.0.0) established the portable foundation.  
-> "Midnight" (1.1.x) refined visuals, fixed startup bugs,
-> and added basic theme toggling for focused Lisp development.
-> Version 1.2.0 expanded "Midnight" with the Batppuccin Mocha
-> theme, 3-way cycling, and a distraction-free UI.
-> Version 1.2.1 adds a full Dired file manager setup
-> (built-in `dired` + `dired-x`): hidden details,
-> directories first, trash-aware deletion, wdired.
+## ℹ️ Project Evolution
+
+- "Genesis" (1.0.0) established the portable foundation.
+- "Midnight" (1.1.x) refined visuals, fixed startup bugs,
+  and added basic theme toggling for focused Lisp
+  development.
+- Version 1.2.0 expanded "Midnight" with the Batppuccin
+  Mocha theme, 3-way cycling, and a distraction-free UI.
+- Version 1.2.1 adds a full Dired file manager setup
+  (built-in `dired` + `dired-x`): hidden details,
+  directories first, trash-aware deletion, wdired.
+- Version 1.2.2 transforms the minibuffer into a smart
+  file navigator (fido-vertical completion with file
+  attributes, dynamic directory resolution, recency-based
+  sorting, artifact filtering, portable `.file-recency`
+  and `.last-dir`, portable `.emacs.d` for backups, saves
+  and history), adds adaptive frame sizing and custom
+  frame titles, and unifies the green accent across
+  prompts, buffer names, links and file sizes while
+  visited links fade into muted blue.

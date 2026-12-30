@@ -1,4 +1,4 @@
-# Varhammer — Portable Common Lisp Environment (v1.2.1 "Midnight")
+# Varhammer — Portable Common Lisp Environment (v1.2.2 "Midnight")
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/varhammer/varhammer?style=flat)
 ![License](https://img.shields.io/github/license/varhammer/varhammer?style=flat)
@@ -20,38 +20,83 @@
 - ✅ **No admin rights needed**
 - ✅ **No installation** — just extract and run
 - ✅ **No command window** — clean GUI via `run-emacs.exe`
+- ✅ **Drive-letter agnostic**: works from any USB drive
+  (`D:`, `E:`, `F:`) or laptop folder; paths are resolved
+  dynamically at load time (`vh-root`)
+- ✅ **Self-contained `.emacs.d`**: backups, auto-saves,
+  history and recency files stay inside the build
+- ✅ **Adaptive window**: automatically sized one step
+  below screen resolution (4K → QHD → FHD → 720p) and
+  centered; custom frame title `Varhammer — file [mode]`
 - ✅ **Three built-in themes**: `varhammer`, `spolsky`,
-  and `batppuccin-mocha`, easily toggleable.
-- ✅ **Clean UI**: Toolbar disabled for a distraction-free look
+  and `batppuccin-mocha`, cycled with `C-c t`
+- ✅ **Clean UI**: toolbar disabled; unified green accent
+  for prompts, links, buffer names and file sizes
+- ✅ **Smart minibuffer**: 10-line vertical file list with
+  permissions, size and date; recency-based sorting;
+  artifact filtering
+- ✅ **Portable persistence**: `savehist`, `.file-recency`
+  and `.last-dir` survive USB drive-letter changes
 - ✅ **Dired**: full file manager inside Emacs — directories
   first, hidden details, trash-aware deletion, wdired,
-  and `dired-x` extras.
+  omit mode and `dired-x` extras
 - ✅ **Preinstalled libraries**:
   `cl-ppcre`, `bordeaux-threads`, `local-time`
-- ✅ **Works from USB flash drive**
 - ✅ **Fully offline after initial setup**
+
+---
+
+## 🧠 Smart Minibuffer (1.2.2)
+
+`C-x C-f` opens a vertical, information-rich file
+navigator in the bottom minibuffer instead of the plain
+Emacs prompt:
+
+- **10-line vertical window** (scrollable,
+  auto-resizing, capped at 11 lines with the prompt)
+- **File attributes** next to each candidate:
+  permissions, human-readable size, modification date
+- **Dynamic directory detection**: properties and sorting
+  update correctly when you navigate into another folder
+  (e.g. `c:/ltst/` → `c:/test/`)
+- **Recency sorting**: recently worked-on files appear
+  first, then alphabetical (case-insensitive)
+- **Artifact filtering**: `.fasl`, `.lisp~`, `~`, `.elc`,
+  `.o`, `.exe`, `.dll` are hidden from completion;
+  directories are always kept
+- **Backspace fixed**: `DEL` deletes characters normally
+  instead of trying to jump up a directory
+- **Portable history & last directory**: minibuffer
+  history, `.file-recency` and `.last-dir` are stored
+  inside `.emacs.d` using `REL:` paths where possible, so
+  they survive drive-letter changes
 
 ---
 
 ## 🚀 Quick Start
 
-1. Extract `varhammer-portable.zip` to any folder
-   (e.g., `D:\Varhammer\`)
+1. Extract `varhammer-portable.zip` to a clean folder
+   (e.g. `D:\varhammer\`).
+   - ⚠️ **Avoid spaces and parentheses** in the path
+     (e.g. `varhammer-portable (11)`): they can break
+     external process spawning on Windows.
 2. Double-click **`run-emacs.exe`**
 3. In Emacs, press `M-x slime` to start the REPL
 4. Use Common Lisp with full library support —
    **no internet required!**
 
-### ⌨️ Essential Key Bindings
-| Shortcut | Action |
-|----------|--------|
-| `C-c s` | Quick launch SLIME REPL |
-| `C-c t` | **Cycle themes**: varhammer → spolsky → mocha |
-| `M-x slime` | Standard SLIME launch |
-| `C-x d` | Open a directory in Dired |
-| `C-x C-j` | Open the current file's directory in Dired |
-
 > 💡 Prefer CLI? Run `run-emacs.bat` (shows console window).
+
+### ⌨️ Essential Key Bindings
+
+| Shortcut    | Action                                      |
+|-------------|---------------------------------------------|
+| `C-c s`     | Quick launch SLIME REPL                     |
+| `C-c t`     | Cycle themes: varhammer → spolsky → mocha   |
+| `M-x slime` | Standard SLIME launch                       |
+| `C-x C-f`   | Smart file navigator (vertical, with attrs) |
+| `C-x d`     | Open a directory in Dired                   |
+| `C-x C-j`   | Open the current file's directory in Dired  |
 
 ---
 
@@ -67,6 +112,8 @@ Highlights of the built-in setup:
   Windows without an external `ls.exe`.
 - **Details hidden** by default (`dired-hide-details-mode`);
   toggle with `(`.
+- **Omit mode** (`dired-omit-mode`) enabled on start; hides
+  `.lisp~` and standard backup/compile artifacts.
 - **Safe deletion** (`delete-by-moving-to-trash t`) — `D` and
   `x` send files to the Windows Recycle Bin, not permanently.
 - **`dired-x` extras** — `* .` (mark by extension),
@@ -89,6 +136,24 @@ Dired manual bundled with Emacs (`C-h i d m dired`).
 
 ---
 
+## 💾 Portable Storage Layout
+
+Everything Varhammer writes stays inside the build:
+
+- `.emacs.d/backups/` — versioned backups (1 kept, created
+  automatically)
+- `.emacs.d/saves/` — auto-save files
+- `.emacs.d/history` — `savehist` minibuffer/file history
+- `.emacs.d/.file-recency` — last 200 worked-on files
+  (`REL:`/`ABS:` portable format)
+- `.emacs.d/.last-dir` — last working directory
+  (`REL:`/`ABS:` portable format)
+
+On first launch with no saved state, Emacs safely falls back
+to the Varhammer root folder.
+
+---
+
 ## 🛠️ Build from source
 
 If you want to customize or rebuild Varhammer:
@@ -102,17 +167,17 @@ If you want to customize or rebuild Varhammer:
 
 ## 📦 Included Components
 
-| Component | Version | License | Official Project |
-|----------|--------|--------|------------------|
-| **GNU Emacs** | 30.2 | GPLv3+ | [GNU][1] |
-| **SBCL** | 2.6.0 | Public Domain | [SBCL][2] |
-| **SLIME** | 2.32 | GPLv2+ | [GitHub][3] |
-| **Quicklisp** | latest | MIT | [Quicklisp][4] |
-| **cl-ppcre** | — | BSD 2-Clause | [GitHub][5] |
-| **Bordeaux-Threads** | — | MIT | [GitHub][6] |
-| **Local-Time** | — | BSD 3-Clause | [GitHub][7] |
-| **Spolsky Theme** | — | GPLv3+ | [GitHub][8] |
-| **Batppuccin** | — | GPLv3+ | [GitHub][9] |
+| Component            | Version | License       | Official Project |
+|----------------------|---------|---------------|------------------|
+| **GNU Emacs**        | 30.2    | GPLv3+        | [GNU][1]         |
+| **SBCL**             | 2.6.0   | Public Domain | [SBCL][2]        |
+| **SLIME**            | 2.32    | GPLv2+        | [GitHub][3]      |
+| **Quicklisp**        | latest  | MIT           | [Quicklisp][4]   |
+| **cl-ppcre**         | —       | BSD 2-Clause  | [GitHub][5]      |
+| **Bordeaux-Threads** | —       | MIT           | [GitHub][6]      |
+| **Local-Time**       | —       | BSD 3-Clause  | [GitHub][7]      |
+| **Spolsky Theme**    | —       | GPLv3+        | [GitHub][8]      |
+| **Batppuccin**       | —       | GPLv3+        | [GitHub][9]      |
 
 > 🔍 Full license details: [`THIRD-PARTY-LICENSES.txt`](THIRD-PARTY-LICENSES.txt)  
 > 📜 Version history: [`CHANGELOG.md`](CHANGELOG.md)

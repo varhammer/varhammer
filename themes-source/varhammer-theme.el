@@ -5,11 +5,11 @@
 
 (let ((bg "#1B2845")          ; deep blue background
       (fg "#E6E8FF")          ; light foreground text
-      (magenta "#D72483")     ; magenta for keywords and cursor
-      (green "#9CEC5B")       ; green for function names
-      (blue "#5899E2")        ; blue for types and lazy highlight
+      (magenta "#D72483")     ; magenta for keywords/cursor
+      (green "#9CEC5B")       ; green for names/prompts/sizes
+      (blue "#5899E2")        ; blue for types/lazy highlight
       (blue-alt "#335C81")    ; muted blue for comments
-      (cyan "#94C9FF")        ; cyan for strings
+      (cyan "#94C9FF")        ; cyan for strings/annotations
       (highlight "#2A3655")   ; subtle background highlight
       )
 
@@ -20,6 +20,7 @@
    `(cursor ((t (:background ,magenta))))
    `(region ((t (:background ,highlight))))
    `(hl-line ((t (:background ,highlight))))
+   `(shadow ((t (:foreground ,blue-alt))))
 
    ;; Syntax highlighting
    `(font-lock-comment-face ((t (:foreground ,blue-alt
@@ -28,9 +29,29 @@
                                  :weight bold))))
    `(font-lock-string-face ((t (:foreground ,cyan))))
    `(font-lock-function-name-face ((t (:foreground ,green))))
+   ;; file size in fido/dired
+   `(font-lock-constant-face ((t (:foreground ,green))))
    `(font-lock-type-face ((t (:foreground ,blue))))
    `(font-lock-warning-face ((t (:foreground ,green
-                                 :weight bold)))) ; for warnings
+                                 :weight bold)))) ; warnings
+
+   ;; Minibuffer prompts (Find file:, M-x, 1/153 counter, etc.)
+   `(minibuffer-prompt ((t (:foreground ,green))))
+
+   ;; Completion metadata and matching
+   `(completions-annotations ((t (:foreground ,cyan))))
+   `(completions-common-part ((t (:foreground ,fg))))
+   `(completions-first-difference ((t (:foreground ,magenta
+                                      :weight bold))))
+   `(icomplete-selected-match ((t (:background ,highlight
+                                    :foreground ,green
+                                    :weight bold))))
+
+   ;; Process List buffer names & links
+   `(process-menu-buffer ((t (:foreground ,green))))
+   `(link ((t (:foreground ,green :underline t))))
+   `(link-visited ((t (:foreground ,blue-alt
+                       :underline t))))
 
    ;; UI elements
    `(mode-line ((t (:background "#274060"
@@ -43,21 +64,19 @@
 
    ;; Search & navigation
    `(isearch ((t (:background ,green
-                  :foreground "white"
+                  :foreground ,bg
                   :weight bold))))
    `(lazy-highlight ((t (:background ,blue
-                         :foreground "white"))))
+                         :foreground ,bg))))
 
    ;; Parentheses matching
    `(show-paren-match ((t (:background ,magenta
-                           :foreground "white"
+                           :foreground ,fg
                            :weight bold))))
    `(show-paren-mismatch ((t (:background ,green
-                              :foreground "white"
+                              :foreground ,bg
                               :weight bold))))))
 
 (provide-theme 'varhammer)
 
 ;;; varhammer-theme.el ends here
-
-
