@@ -1,4 +1,4 @@
-# .gitignore — varhammer 1.2.2 "Midnight"
+# .gitignore — varhammer 1.3.0 "Midnight"
 # Exclude build artifacts and temporary files from version control.
 # Sources only: distribution binaries hosted in GitHub Releases.
 
@@ -19,13 +19,12 @@ sbcl-source/
 slime-source/
 quicklisp-source/
 local-projects-source/
-sbcl-config/
-root-metadata/
+
+# NOTE: themes-source/, sbcl-config/, root-metadata/,
+# emacs-config/, elpa-source/ and local-elpa-source/
+# are tracked as sources — do NOT ignore them.
 
 # Temporary files
 *.tmp
 *.log
 Thumbs.db
-
-# Distribution archive (hosted in Releases)
-varhammer-portable.zip

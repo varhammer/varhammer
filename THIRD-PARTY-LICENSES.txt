@@ -1,0 +1,181 @@
+Varhammer Portable Common Lisp Environment — Third-Party Licenses
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Varhammer includes software from the following projects.
+Each component is licensed under its own terms as listed below.
+
+──────────────────────────────────────────────────────────────
+
+  CORE — required for the environment to function
+──────────────────────────────────────────────────────────────
+
+1. GNU Emacs 30.2
+   - License: GNU GPL v3+
+   - Source: https://www.gnu.org/software/emacs/
+   - Note: Bundled under GPLv3+ as permitted by the license.
+
+2. Steel Bank Common Lisp (SBCL) 2.6.0
+   - License: Public Domain (with some files under MIT/BSD)
+   - Source: https://sbcl.org/
+
+3. SLIME 2.32
+   - License: GNU GPL v2+ (compatible with GPLv3+)
+   - Source: https://github.com/slime/slime
+   - Note: Superior Lisp Interaction Mode for Emacs — the REPL bridge.
+
+4. Quicklisp
+   - License: MIT
+   - Source: https://www.quicklisp.org/beta/
+   - Note: Common Lisp library manager; resolves and loads systems.
+
+──────────────────────────────────────────────────────────────
+
+  INFRASTRUCTURE — depended on by many other libraries
+──────────────────────────────────────────────────────────────
+
+5. Bordeaux-Threads
+   - License: MIT
+   - Source: https://github.com/sionescu/bordeaux-threads
+   - Copyright: © 2006–2025 Dan Kortchinsky et al.
+   - Note: Portable threading API; required by SLIME, local-time
+     and many other CL libraries.
+
+6. Alexandria
+   - License: Public Domain
+   - Source: https://github.com/salva/cl-alexandria
+   - Note: De-facto standard collection of portable CL utilities
+     (lists, hash-tables, macros, functional helpers).
+
+──────────────────────────────────────────────────────────────
+
+  APPLICATION LIBRARIES — used by Varhammer and user code
+──────────────────────────────────────────────────────────────
+
+7. cl-ppcre
+   - License: BSD 2-Clause
+   - Source: https://edicl.github.io/cl-ppcre/
+   - Note: Portable Perl-compatible regular expressions for CL.
+
+8. Local-Time
+   - License: BSD 3-Clause
+   - Source: https://github.com/dlowe-net/local-time
+   - Copyright: © 2007–2025 Dan Lowe
+   - Note: Date/time parsing, formatting and arithmetic.
+
+9. str
+   - License: MIT
+   - Source: https://github.com/vindarel/cl-str
+   - Copyright: © vindarel (Yann Hodique) et al.
+   - Note: Modern, simple and consistent string manipulation.
+
+10. split-sequence
+    - License: MIT
+    - Source: https://github.com/sharplispers/split-sequence
+    - Note: Partition a sequence into subsequences delimited by a
+      separator. Part of the Common Lisp Utilities family.
+
+11. cl-fad
+    - License: BSD 2-Clause
+    - Source: https://github.com/edicl/cl-fad
+    - Copyright: © 2003–2019 Edi Weitz
+    - Note: Portable pathname and directory library for CL.
+
+──────────────────────────────────────────────────────────────
+
+  EMACS PACKAGES — Git integration and offline package archive
+──────────────────────────────────────────────────────────────
+
+12. Magit 4.7.2
+    - License: GNU GPL v3+
+    - Source: https://github.com/magit/magit
+    - Copyright: © 2008–2026 Jonas Bernoulli and contributors
+    - Note: Git porcelain inside Emacs; opens with C-x g.
+
+13. magit-section 4.7.2
+    - License: GNU GPL v3+
+    - Source: https://github.com/magit/magit
+    - Copyright: © Jonas Bernoulli and contributors
+    - Note: Section rendering for read-only buffers (part of the
+      Magit package family).
+
+14. transient 0.13.9
+    - License: GNU GPL v3+
+    - Source: https://github.com/magit/transient
+    - Copyright: © Jonas Bernoulli and contributors
+    - Note: Keyboard-driven popup commands used by Magit.
+
+15. with-editor 3.7.0
+    - License: GNU GPL v3+
+    - Source: https://github.com/magit/with-editor
+    - Copyright: © Jonas Bernoulli and contributors
+    - Note: Use the Emacsclient as $EDITOR for external commands.
+
+16. compat 31.1.0.0
+    - License: GNU GPL v3+
+    - Source: https://github.com/emacs-compat/compat
+    - Copyright: © the compat.el authors and contributors
+    - Note: Emacs Lisp compatibility library for older Emacs
+      versions.
+
+17. cond-let 1.1.5
+    - License: GNU GPL v3+
+    - Source: https://github.com/akater/cond-let
+    - Copyright: © akater and contributors
+    - Note: Additional and improved binding conditionals.
+
+18. llama 1.0.6
+    - License: GNU GPL v3+
+    - Source: https://github.com/tarsius/llama
+    - Copyright: © Jonas Bernoulli and contributors
+    - Note: Compact syntax for short lambda expressions.
+
+19. seq 2.24
+    - License: GNU GPL v3+
+    - Source: https://elpa.gnu.org/packages/seq.html
+    - Copyright: © Nicolas Petton and Emacs contributors
+    - Note: Sequence manipulation functions. Shipped in the
+      local-elpa archive only; seq 2.24 is built into Emacs 30.2
+      and is therefore not unpacked into elpa/.
+
+──────────────────────────────────────────────────────────────
+
+  THEMES — visual appearance (optional, cosmetic)
+──────────────────────────────────────────────────────────────
+
+20. Spolsky Theme for Emacs
+    - License: GNU GPL v3+
+    - Source: https://github.com/owainlewis/emacs-color-themes
+    - Note: A dark color theme for Emacs based on Sublime Text 2.
+
+21. Batppuccin Infrastructure
+    - License: GNU GPL v3+
+    - Source: https://github.com/bbatsov/batppuccin-emacs
+    - Copyright: © 2026 Bozhidar Batsov
+    - Note: Base color palettes and shared infrastructure.
+
+22. Batppuccin Mocha Theme
+    - License: GNU GPL v3+
+    - Source: https://github.com/bbatsov/batppuccin-emacs
+    - Copyright: © 2026 Bozhidar Batsov
+    - Note: A soothing pastel dark theme (Mocha variant).
+
+──────────────────────────────────────────────────────────────
+
+All third-party components are used in compliance with their
+respective licenses. The inclusion of permissively licensed
+software in a GPLv3+ project is explicitly allowed.
+
+Magit and its dependencies are licensed under GNU GPL v3+, which
+is compatible with Varhammer's GPLv3+ license. They are bundled in
+both the installed elpa/ directory and the offline local-elpa/
+archive.
+
+The complete source code of this distribution, including build
+scripts and configuration files, is available at:
+  https://github.com/varhammer/varhammer
+
+For questions, contact: upfire@gmail.com

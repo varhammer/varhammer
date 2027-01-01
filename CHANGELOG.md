@@ -8,6 +8,85 @@ The format is based on
 [Keep a Changelog](https://keepachangelog.com/).
 Project licensed under GPLv3+.
 
+## [1.3.0] — 2027-01-01 — "Midnight"
+
+### Added
+
+- Git integration: Magit 4.7.2 preinstalled with all
+  dependencies (`magit-section 4.7.2`, `transient 0.13.9`,
+  `with-editor 3.7.0`, `compat 31.1.0.0`, `cond-let 1.1.5`,
+  `llama 1.0.6`) unpacked into `<vh-root>/elpa/`.
+- Offline ELPA archive `<vh-root>/local-elpa/`:
+  `archive-contents` plus 8 tar files (`magit-4.7.2.tar`,
+  `magit-section-4.7.2.tar`, `transient-0.13.9.tar`,
+  `with-editor-3.7.0.tar`, `compat-31.1.0.0.tar`,
+  `cond-let-1.1.5.tar`, `llama-1.0.6.tar`, `seq-2.24.tar`)
+  built from GNU/NonGNU ELPA. `seq` stays archive-only
+  because it is built into Emacs 30.2.
+- Network detection: `vh-online-p` opens a TCP connection
+  to `elpa.gnu.org:443` with a 2 s timeout; result is
+  stored in `vh-online` at startup.
+- Dynamic package setup: `vh-setup-package-system`
+  - Online: `gnu` (10), `nongnu` (9), `melpa` (5),
+    `local-elpa` (1); `package-pinned-packages` is `nil`.
+  - Offline: only `local-elpa` (10); `magit` is pinned to
+    `local-elpa`.
+- `package-user-dir` points to `<vh-root>/elpa/`, so
+  installed packages stay inside the portable build.
+- Build steps `[5/13]` and `[6/13]` in
+  `build-varhammer.ps1` copy `elpa-source/` →
+  `varhammer/elpa/` and `local-elpa-source/` →
+  `varhammer/local-elpa/`. Step numbering rebalanced to
+  `[1/13]` … `[13/13]`.
+- New source folders in `varhammer-build/`:
+  `elpa-source/` and `local-elpa-source/`.
+
+### Changed
+
+- Version bumped from 1.2.2 to 1.3.0.
+- `init.el` explicitly initializes `package.el` right
+  after `user-emacs-directory` override;
+  `package-enable-at-startup nil` is kept later in the
+  file and does not undo manual initialization.
+- `varhammer-portable.zip` now bundles Magit and the
+  offline archive (~181 MB).
+- `.gitignore` in `varhammer-build/` updated to ignore
+  generated `varhammer/`, `tmp_download/` and
+  `varhammer-portable.zip` (source folders
+  `elpa-source/` and `local-elpa-source/` stay tracked).
+- `build-varhammer.ps1` step labels synchronized to
+  `[1/13]`–`[13/13]` in both comments and `Write-Host`
+  output; final success message mentions Magit.
+- `sbcl-config/.sbclrc` resolves bundled libraries from
+  `quicklisp/local-projects/` (assembled layout) instead
+  of `local-projects-source/`, and uses `equalp` for
+  pathname deduplication in `asdf:*central-registry*`.
+
+### Verified
+
+- Online mode: `vh-online` = `t`; `package-archives`
+  includes `gnu`, `nongnu`, `melpa`, `local-elpa`;
+  `package-refresh-contents` reaches all three hosts;
+  Magit loads from `<vh-root>/elpa/magit-4.7.2/` and
+  `magit-status` opens the `varhammer-build` repository.
+- Offline mode (network disabled, VPN off):
+  `vh-online` = `nil`; `package-archives` contains only
+  `local-elpa`; `package-refresh-contents` completes
+  without `Contacting host`; `package-reinstall magit`
+  recompiles 46 files from the local tar.
+- Online rollback: setting
+  `package-pinned-packages '((magit . "local-elpa"))`,
+  calling `package-read-all-archive-contents` and
+  `package-reinstall 'magit` reinstalls from
+  `local-elpa` without any network access.
+- Portable relocation: `varhammer-portable.zip`
+  extracted to `D:\vh-usb-test\varhammer`; `vh-root`,
+  `package-user-dir`, `locate-library "magit"` and
+  `local-elpa` all resolve inside the new root; SLIME,
+  themes and `run-emacs.exe` work unchanged.
+- Clean first run on extracted archive: `archive-contents`
+  found (`t`), 8 tar files present in `local-elpa`.
+
 ## [1.2.2] — 2026-12-30 — "Midnight"
 
 ### Added
@@ -322,6 +401,10 @@ Project licensed under GPLv3+.
 - `ABS:` recency/last-dir entries outside the portable
   build depend on the host machine's local paths and are
   skipped automatically if missing.
+- Active VPN/proxy tunnels may keep `elpa.gnu.org:443`
+  reachable even when the physical connection is off;
+  Varhammer then treats the system as online. Disconnect
+  VPN/proxy before offline testing.
 
 ## ℹ️ Project Evolution
 
@@ -343,3 +426,9 @@ Project licensed under GPLv3+.
   frame titles, and unifies the green accent across
   prompts, buffer names, links and file sizes while
   visited links fade into muted blue.
+- Version 1.3.0 integrates Magit 4.7.2 and an offline
+  `local-elpa` archive, adds automatic online/offline
+  package switching (`vh-online-p`,
+  `vh-setup-package-system`), and extends the build with
+  `elpa-source/`, `local-elpa-source/` and steps
+  `[5/13]`–`[6/13]` in `build-varhammer.ps1`.

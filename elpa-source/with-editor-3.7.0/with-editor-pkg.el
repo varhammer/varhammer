@@ -1,0 +1,2 @@
+;; Generated package description from with-editor.el  -*- mode: lisp-data; no-byte-compile: t; lexical-binding:t -*-
+(define-package "with-editor" "3.7.0" "Use the Emacsclient as $EDITOR" '((emacs "28.1") (compat "31.1") (cond-let "1.1") (llama "1.0")) :commit "160c8cfe18caf162b766ce178259dc99609a567c" :authors '(("Jonas Bernoulli" . "emacs.with-editor@jonas.bernoulli.dev")) :maintainer '("Jonas Bernoulli" . "emacs.with-editor@jonas.bernoulli.dev") :keywords '("processes" "terminals") :url "https://github.com/magit/with-editor")

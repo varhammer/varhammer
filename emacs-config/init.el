@@ -1,4 +1,4 @@
-;; init.el — Varhammer 1.2.2 "Midnight" portable dev env:
+;; init.el — Varhammer 1.3.0 "Midnight" portable dev env:
 ;; Emacs 30.2 + SBCL 2.6.0 + SLIME 2.32
 
 (require 'cl-lib)
@@ -26,6 +26,55 @@
 ;; Override default ~/.emacs.d to stay inside the build.
 (setq user-emacs-directory
       (expand-file-name ".emacs.d/" vh-root))
+
+;; --- Package system: dynamic online/offline setup ---
+;; Online  : gnu, nongnu, melpa have higher priority; local-elpa is
+;;           kept as a low-priority verified fallback (for rollback).
+;; Offline : only local-elpa is enabled, so package.el never touches
+;;           the network and uses the verified local archive.
+(require 'package)
+
+(defun vh-online-p ()
+  "Return non-nil if an ELPA host is reachable."
+  (condition-case nil
+      (let ((proc (open-network-stream "vh-net-check" nil
+                                       "elpa.gnu.org" 443 :timeout 2)))
+        (when proc (delete-process proc))
+        t)
+    (error nil)))
+
+(defvar vh-online (vh-online-p)
+  "Non-nil if Varhammer detected internet access at startup.")
+
+(defun vh-setup-package-system ()
+  "Configure package.el depending on `vh-online'."
+  (setq package-user-dir (expand-file-name "elpa/" vh-root))
+  (if vh-online
+      (progn
+        (setq package-archives
+              `(("gnu"        . "https://elpa.gnu.org/packages/")
+                ("nongnu"     . "https://elpa.nongnu.org/nongnu/")
+                ("melpa"      . "https://melpa.org/packages/")
+                ("local-elpa" . ,(expand-file-name "local-elpa/" vh-root))))
+        ;; Stable GNU/NonGNU releases outrank MELPA; local-elpa is fallback.
+        ;; To always take latest rolling MELPA builds, raise "melpa" priority
+        ;; above "gnu"/"nongnu" or pin magit to "melpa".
+        (setq package-archive-priorities
+              '(("gnu" . 10)
+                ("nongnu" . 9)
+                ("melpa" . 5)
+                ("local-elpa" . 1)))
+        (setq package-pinned-packages nil))
+    ;; Offline: local-elpa only
+    (setq package-archives
+          `(("local-elpa" . ,(expand-file-name "local-elpa/" vh-root))))
+    (setq package-archive-priorities
+          '(("local-elpa" . 10)))
+    (setq package-pinned-packages
+          '((magit . "local-elpa"))))
+  (package-initialize))
+
+(vh-setup-package-system)
 
 ;; --- Backups and auto-saves: keep inside the build ---
 (setq backup-directory-alist

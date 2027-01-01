@@ -1,0 +1,54 @@
+;;; .sbclrc — portable quicklisp + local-projects init for varhammer 1.3.0
+
+;;; -------------------------------------------------------------------
+;;; 0. Ensure ASDF is loaded (required before any ASDF operations)
+;;; -------------------------------------------------------------------
+(require 'asdf)
+
+;;; -------------------------------------------------------------------
+;;; 1. Resolve Varhammer root from the location of this file.
+;;;    Works from any drive letter (D:, E:, F:, USB, etc.).
+;;; -------------------------------------------------------------------
+(let* ((script-path (or *load-truename*
+                        *default-pathname-defaults*))
+       (root-dir (make-pathname :directory
+                                (pathname-directory script-path))))
+
+  ;; ---------------------------------------------------------------
+  ;; 2. Register bundled CL libraries in ASDF's central registry.
+  ;;    Done BEFORE Quicklisp so local versions take priority.
+  ;;    In the assembled build libraries live in
+  ;;    <vh-root>/quicklisp/local-projects/.
+  ;; ---------------------------------------------------------------
+  (let ((local-projects (merge-pathnames "quicklisp/local-projects/" root-dir)))
+    (when (probe-file local-projects)
+      (dolist (lib '("alexandria-1.4"
+                     "bordeaux-threads-0.9.4"
+                     "cl-fad-0.7.6"
+                     "cl-ppcre-2.1.2"
+                     "local-time-1.0.6"
+                     "split-sequence-2.0.1"
+                     "str-0.22"))
+        (let ((lib-dir (merge-pathnames (make-pathname :directory (list :relative lib))
+                                        local-projects)))
+          (when (probe-file lib-dir)
+            (pushnew (truename lib-dir)
+                     asdf:*central-registry*
+                     :test #'equalp))))))
+
+  ;; ---------------------------------------------------------------
+  ;; 3. Load Quicklisp if not already loaded.
+  ;; ---------------------------------------------------------------
+  #-quicklisp
+  (let ((quicklisp-init (merge-pathnames "quicklisp/setup.lisp" root-dir)))
+    (when (probe-file quicklisp-init)
+      (load quicklisp-init))))
+
+;;; -------------------------------------------------------------------
+;;; 4. Auto-load commonly used systems (optional)
+;;; -------------------------------------------------------------------
+#+quicklisp
+(dolist (sys '("alexandria" "str" "split-sequence" "cl-fad"))
+  (handler-case (ql:quickload sys :silent t)
+    (error (c)
+      (format *error-output* ";; [varhammer] ~A not loaded: ~A~%" sys c))))
