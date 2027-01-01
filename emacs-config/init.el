@@ -1,4 +1,4 @@
-;; init.el — Varhammer 1.3.0 "Midnight" portable dev env:
+;; init.el — Varhammer 1.3.1 "Midnight" portable dev env:
 ;; Emacs 30.2 + SBCL 2.6.0 + SLIME 2.32
 
 (require 'cl-lib)
@@ -75,6 +75,29 @@
   (package-initialize))
 
 (vh-setup-package-system)
+
+;; --- Markdown mode (portable, no autoloads required) ---
+(let ((md-dir (expand-file-name "markdown-mode-2.8" package-user-dir)))
+  (when (file-directory-p md-dir)
+    (add-to-list 'load-path md-dir)
+    (when (require 'markdown-mode nil t)
+      (add-to-list 'auto-mode-alist '("\\.md\\'"       . markdown-mode))
+      (add-to-list 'auto-mode-alist '("\\.markdown\\'" . markdown-mode)))))
+
+;; --- Emoji font support (Windows only) ---
+(when (eq system-type 'windows-nt)
+  (set-fontset-font t 'emoji
+    (font-spec :family "Segoe UI Emoji" :size 14)
+    nil 'prepend))
+
+;; --- Bundled portable Git for Magit (Windows) ---
+(when (eq system-type 'windows-nt)
+  (let* ((git-bin (expand-file-name "git/ucrt64/bin/" vh-root))
+         (git-exe (expand-file-name "git.exe" git-bin)))
+    (when (file-executable-p git-exe)
+      (setq magit-git-executable git-exe)
+      (add-to-list 'exec-path git-bin)
+      (setenv "PATH" (concat git-bin ";" (getenv "PATH"))))))
 
 ;; --- Backups and auto-saves: keep inside the build ---
 (setq backup-directory-alist

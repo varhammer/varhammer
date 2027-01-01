@@ -1,10 +1,10 @@
-# Varhammer — Portable Common Lisp Environment (v1.3.0 "Midnight")
+# Varhammer — Portable Common Lisp Environment (v1.3.1 "Midnight")
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/varhammer/varhammer?style=flat)
 ![License](https://img.shields.io/github/license/varhammer/varhammer?style=flat)
 ![Release](https://img.shields.io/github/v/release/varhammer/varhammer?style=flat)
 
-> **Emacs 30.2 + SBCL 2.6.0 + SLIME 2.32 + Quicklisp + Magit 4.7.2**  
+> **Emacs 30.2 + SBCL 2.6.0 + SLIME 2.32 + Quicklisp + Magit 4.7.2 + MinGit 2.56.1**  
 > Fully offline, USB-ready, no installation required.  
 > Works even without internet (e.g., in regions with
 > limited connectivity).
@@ -23,14 +23,20 @@
 - ✅ **Drive-letter agnostic**: works from any USB drive
   (`D:`, `E:`, `F:`) or laptop folder; paths resolve
   dynamically at load time via `vh-root`
-- ✅ **Git integration**: Magit 4.7.2 preinstalled with
-  all dependencies (`magit-section`, `transient`,
-  `with-editor`, `compat`, `cond-let`, `llama`) in
-  `<vh-root>/elpa/`; open with `C-x g`
+- ✅ **Git integration**: Magit 4.7.2 preinstalled with all
+  dependencies in `<vh-root>/elpa/`; open with `C-x g`.
+  **Bundled portable MinGit** (`<vh-root>/git/ucrt64/bin/`)
+  provides `git.exe` — no system Git installation required.
+  All local operations (commit, branch, diff, log, merge,
+  stash, rebase) work fully offline; only
+  `push`/`pull`/`fetch` need a remote repository.
 - ✅ **Offline package archive**: `<vh-root>/local-elpa/`
-  ships `archive-contents` and 8 tar files, so
+  ships `archive-contents` and 9 tar files, so
   `M-x package-refresh-contents` and
   `M-x package-reinstall magit` work with no internet
+- ✅ **Markdown editing**: `markdown-mode 2.8`
+  preinstalled in `<vh-root>/elpa/`; `.md` files open
+  with syntax highlighting, no internet required
 - ✅ **Automatic online/offline switch**: `vh-online-p`
   probes `elpa.gnu.org:443` at startup; online mode uses
   GNU/NonGNU/MELPA with `local-elpa` as a low-priority
@@ -61,21 +67,28 @@
   auto-registered via portable `vh-root`-relative
   paths in `.sbclrc`
 - ✅ **Fully offline out of the box** — Emacs, SBCL, SLIME,
-  Quicklisp libraries, Magit and the local ELPA archive are
-  all present in the extracted build
+  Quicklisp libraries, Magit, bundled MinGit and the local
+  ELPA archive are all present in the extracted build
 
 ---
 
-## 🔀 Magit & Package Management (1.3.0)
+## 🔀 Magit & Package Management (since 1.3.0)
 
-Varhammer 1.3.0 adds Git integration and a dual-source
-package system that works both connected and disconnected.
+Varhammer adds Git integration, a bundled Git executable and
+a dual-source package system that works both connected and
+disconnected.
 
 - **Magit 4.7.2 preinstalled** in `<vh-root>/elpa/` together
   with `magit-section 4.7.2`, `transient 0.13.9`,
   `with-editor 3.7.0`, `compat 31.1.0.0`,
   `cond-let 1.1.5`, `llama 1.0.6`. Open it with `C-x g`
-  (`M-x magit-status`).
+  (`M-x magit-status`). `markdown-mode 2.8` lives in the
+  same `elpa/` for `.md` files.
+- **Bundled MinGit 2.56.1** (`ucrt64` build) in
+  `<vh-root>/git/`: `git.exe` is configured via
+  `magit-git-executable` and prepended to `PATH` in
+  `run-emacs.bat`, so Magit never depends on a system-wide
+  Git installation.
 - **Offline archive** `<vh-root>/local-elpa/` contains
   `archive-contents` plus 8 tar files (Magit and its
   dependencies, and `seq-2.24.tar`; `seq` is built into
@@ -113,6 +126,10 @@ package system that works both connected and disconnected.
   (setq package-pinned-packages nil)
   (package-read-all-archive-contents))
 ```
+
+> 💡 **Offline-first**: Magit is fully functional without
+> internet for all local Git operations. Network is only
+> needed for remote synchronization (`push`/`pull`/`fetch`).
 
 > ⚠️ VPN or proxy tunnels can keep `elpa.gnu.org:443` reachable
 > even when the physical connection is off; Varhammer will then
@@ -185,6 +202,7 @@ Emacs prompt:
 2. Double-click **`run-emacs.exe`**
 3. In Emacs, press `M-x slime` to start the REPL
 4. Press `C-x g` to open Magit on any Git repository
+   (bundled Git works offline)
 5. Use Common Lisp with full library support —
    **no internet required!**
 
@@ -252,10 +270,13 @@ computers with different drive letters:
 - `elpa/` — installed Emacs packages (`magit-4.7.2`,
   `magit-section-4.7.2`, `transient-0.13.9`,
   `with-editor-3.7.0`, `compat-31.1.0.0`,
-  `cond-let-1.1.5`, `llama-1.0.6`, plus `archives/` cache)
+  `cond-let-1.1.5`, `llama-1.0.6`,
+  `markdown-mode-2.8`, plus `archives/` cache)
 - `local-elpa/` — offline ELPA archive: `archive-contents`
   and 8 tar files (`magit`, `magit-section`, `transient`,
   `with-editor`, `compat`, `cond-let`, `llama`, `seq`)
+- `git/` — bundled portable **MinGit 2.56.1** (`ucrt64`
+  build; `git/ucrt64/bin/git.exe` is used by Magit)
 - `quicklisp/` — Quicklisp distribution with bundled CL
   libraries under `quicklisp/local-projects/`
   (`alexandria-1.4`, `bordeaux-threads-0.9.4`,
@@ -285,46 +306,49 @@ to the Varhammer root folder (`vh-root`).
 If you want to customize or rebuild Varhammer:
 
 1. Place your builds in `emacs-source/`, `sbcl-source/`,
-   `slime-source/`, `themes-source/`, `quicklisp-source/`,
-   `local-projects-source/`, `sbcl-config/`, `root-metadata/`,
-   and — for packages — `elpa-source/` and
-   `local-elpa-source/`.
+   `slime-source/`, `git-source/`, `themes-source/`,
+   `quicklisp-source/`, `local-projects-source/`,
+   `sbcl-config/`, `root-metadata/`, and — for packages —
+   `elpa-source/` and `local-elpa-source/`.
 2. Run `build-varhammer.ps1` (or `varhammer-build.bat`).
-   Steps `[1/13]`–`[13/13]` copy Emacs, SBCL, SLIME, Emacs
-   config, `.sbclrc`, themes, launchers, Quicklisp, metadata,
-   and specifically:
-   - `[5/13]` `elpa-source/` → `varhammer/elpa/`
-   - `[6/13]` `local-elpa-source/` → `varhammer/local-elpa/`
-3. Get your own `varhammer-portable.zip` (~181 MB with
-   Magit and the offline archive included).
+   Steps `[1/14]`–`[14/14]` copy Emacs, SBCL, SLIME, MinGit,
+   Emacs config, `.sbclrc`, themes, launchers, Quicklisp,
+   metadata, and specifically:
+   - `[4/14]` `git-source/` → `varhammer/git/`
+   - `[6/14]` `elpa-source/` → `varhammer/elpa/`
+   - `[7/14]` `local-elpa-source/` → `varhammer/local-elpa/`
+3. Get your own `varhammer-portable.zip` (~230–240 MB with
+   Magit, bundled MinGit and the offline archive included).
 
 ---
 
 ## 📦 Included Components
 
-| Component            | Version  | License       | Official Project |
-|----------------------|----------|---------------|------------------|
-| **GNU Emacs**        | 30.2     | GPLv3+        | [GNU][1]         |
-| **SBCL**             | 2.6.0    | Public Domain | [SBCL][2]        |
-| **SLIME**            | 2.32     | GPLv2+        | [GitHub][3]      |
-| **Quicklisp**        | latest   | MIT           | [Quicklisp][4]   |
-| **cl-ppcre**         | 2.1.2    | BSD 2-Clause  | [GitHub][5]      |
-| **Bordeaux-Threads** | 0.9.4    | MIT           | [GitHub][6]      |
-| **Local-Time**       | 1.0.6    | BSD 3-Clause  | [GitHub][7]      |
-| **Spolsky Theme**    | —        | GPLv3+        | [GitHub][8]      |
-| **Batppuccin**       | —        | GPLv3+        | [GitHub][9]      |
-| **Magit**            | 4.7.2    | GPLv3+        | [GitHub][10]     |
-| **magit-section**    | 4.7.2    | GPLv3+        | [GitHub][10]     |
-| **transient**        | 0.13.9   | GPLv3+        | [GitHub][16]     |
-| **with-editor**      | 3.7.0    | GPLv3+        | [GitHub][17]     |
-| **compat**           | 31.1.0.0 | GPLv3+        | [GitHub][18]     |
-| **cond-let**         | 1.1.5    | GPLv3+        | [GitHub][19]     |
-| **llama**            | 1.0.6    | GPLv3+        | [GitHub][20]     |
-| **seq**              | 2.24     | GPLv3+        | [GNU ELPA][11]   |
-| **Alexandria**       | 1.4      | Public Domain | [GitHub][12]     |
-| **str**              | 0.22     | MIT           | [GitHub][13]     |
-| **split-sequence**   | 2.0.1    | MIT           | [GitHub][14]     |
-| **cl-fad**           | 0.7.6    | BSD 2-Clause  | [GitHub][15]     |
+| Component                    | Version   | License       | Official Project  |
+|------------------------------|-----------|---------------|-------------------|
+| **GNU Emacs**                | 30.2      | GPLv3+        | [GNU][1]          |
+| **SBCL**                     | 2.6.0     | Public Domain | [SBCL][2]         |
+| **SLIME**                    | 2.32      | GPLv2+        | [GitHub][3]       |
+| **Quicklisp**                | latest    | MIT           | [Quicklisp][4]    |
+| **cl-ppcre**                 | 2.1.2     | BSD 2-Clause  | [GitHub][5]       |
+| **Bordeaux-Threads**         | 0.9.4     | MIT           | [GitHub][6]       |
+| **Local-Time**               | 1.0.6     | BSD 3-Clause  | [GitHub][7]       |
+| **Spolsky Theme**            | —         | GPLv3+        | [GitHub][8]       |
+| **Batppuccin**               | —         | GPLv3+        | [GitHub][9]       |
+| **Magit**                    | 4.7.2     | GPLv3+        | [GitHub][10]      |
+| **magit-section**            | 4.7.2     | GPLv3+        | [GitHub][10]      |
+| **transient**                | 0.13.9    | GPLv3+        | [GitHub][16]      |
+| **with-editor**              | 3.7.0     | GPLv3+        | [GitHub][17]      |
+| **compat**                   | 31.1.0.0  | GPLv3+        | [GitHub][18]      |
+| **cond-let**                 | 1.1.5     | GPLv3+        | [GitHub][19]      |
+| **llama**                    | 1.0.6     | GPLv3+        | [GitHub][20]      |
+| **seq**                      | 2.24      | GPLv3+        | [GNU ELPA][11]    |
+| **MinGit (Git for Windows)** | 2.56.1    | GPLv2+        | [GitHub][21]      |
+| **Alexandria**               | 1.4       | Public Domain | [GitHub][12]      |
+| **str**                      | 0.22      | MIT           | [GitHub][13]      |
+| **split-sequence**           | 2.0.1     | MIT           | [GitHub][14]      |
+| **cl-fad**                   | 0.7.6     | BSD 2-Clause  | [GitHub][15]      |
+| **markdown-mode**            | 2.8       | GPLv3+        | [NonGNU ELPA][22] |
 
 > ℹ️ `seq` 2.24 ships in `local-elpa/` only: Emacs 30.2 already
 > bundles `seq`, so it is not unpacked into `elpa/`.
@@ -341,8 +365,10 @@ and/or modify it under the terms of the
 **GNU General Public License v3.0 or later**.
 
 Magit and its dependencies are distributed under the same
-**GPLv3+** terms, so bundling them in the portable build and
-in `local-elpa/` is license-compatible with Varhammer.
+**GPLv3+** terms, and bundled MinGit is distributed under
+**GPLv2+**, both compatible with Varhammer's license, so
+bundling them in the portable build and in `local-elpa/` is
+permitted.
 
 This program comes with ABSOLUTELY NO WARRANTY.  
 See the GNU General Public License for more details.
@@ -358,7 +384,7 @@ See the GNU General Public License for more details.
 - **Email**: upfire@gmail.com
 
 > ℹ️ This project is not affiliated with GNU, SBCL,
-> Quicklisp, CL-PPCRE, or Magit teams.
+> Quicklisp, CL-PPCRE, Magit, or Git for Windows teams.
 
 <!-- Reference Links for Table -->
 [1]: https://www.gnu.org/software/emacs/
@@ -372,7 +398,7 @@ See the GNU General Public License for more details.
 [9]: https://github.com/bbatsov/batppuccin-emacs
 [10]: https://github.com/magit/magit
 [11]: https://elpa.gnu.org/packages/seq.html
-[12]: https://github.com/salva/cl-alexandria
+[12]: https://gitlab.common-lisp.net/alexandria/alexandria
 [13]: https://github.com/vindarel/cl-str
 [14]: https://github.com/sharplispers/split-sequence
 [15]: https://github.com/edicl/cl-fad
@@ -381,3 +407,5 @@ See the GNU General Public License for more details.
 [18]: https://github.com/emacs-compat/compat
 [19]: https://github.com/akater/cond-let
 [20]: https://github.com/tarsius/llama
+[21]: https://github.com/git-for-windows/git
+[22]: https://elpa.nongnu.org/nongnu/markdown-mode.html

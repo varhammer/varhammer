@@ -8,6 +8,54 @@ The format is based on
 [Keep a Changelog](https://keepachangelog.com/).
 Project licensed under GPLv3+.
 
+## [1.3.1] — 2027-01-01 — "Midnight"
+
+### Added
+
+- Bundled portable **MinGit (Git for Windows) 2.56.1**
+  (`ucrt64` build) in `<vh-root>/git/`: `ucrt64/bin/git.exe`
+  provides a self-contained Git executable so Magit works
+  without a system Git installation. Local Git operations
+  (`commit`, `branch`, `diff`, `log`, `merge`, `stash`,
+  `rebase`) work fully offline; only `push`/`pull`/`fetch`
+  require a remote repository.
+- New build source folder `git-source/` in
+  `varhammer-build/` (ignored by `.gitignore`).
+- `markdown-mode 2.8` preinstalled in `elpa/` for `.md`
+  files (replaces `fundamental-mode` on open)
+- Offline archive entry in `local-elpa/` so
+  `M-x package-reinstall markdown-mode` works without
+  internet
+
+### Changed
+
+- Version bumped from 1.3.0 to 1.3.1.
+- `build-varhammer.ps1`: new step `[4/14]` copies
+  `git-source/` → `varhammer/git/` (validates
+  `ucrt64/bin/git.exe`); subsequent steps shifted by +1,
+  total numbering is now `[1/14]` … `[14/14]`:
+  `elpa-source/` → `[6/14]`, `local-elpa-source/` → `[7/14]`.
+- `run-emacs.bat`: `PATH` now prepends
+  `%ROOT%\git\ucrt64\bin` before `%ROOT%\sbcl\bin`.
+- `init.el`: on Windows sets `magit-git-executable` to
+  `<vh-root>/git/ucrt64/bin/git.exe` and adds it to
+  `exec-path` / `PATH` when present.
+- `THIRD-PARTY-LICENSES.txt`: added MinGit 2.56.1
+  (GNU GPL v2, compatible with GPLv3+).
+- `README.md`: removed system Git prerequisite; documented
+  bundled Git, offline-first Magit and 14-step build.
+- `varhammer-portable.zip` size increased to ~230–240 MB
+  with bundled MinGit.
+
+### Verified
+
+- `magit-git-executable` and `(executable-find "git")`
+  resolve to `<vh-root>/git/ucrt64/bin/git.exe`;
+  `(magit-git-version)` returns `2.56.1.windows.2`.
+- Magit local operations (`commit`, `branch`, `diff`,
+  `log`, `merge`, `stash`, `rebase`) work with network
+  disabled and no system Git in `PATH`.
+
 ## [1.3.0] — 2027-01-01 — "Midnight"
 
 ### Added
@@ -392,7 +440,9 @@ Project licensed under GPLv3+.
 ## Known Limitations (all versions)
 
 - Windows-only (NTFS file system required).
-- Offline operation requires preinstalled libraries.
+- Offline operation requires preinstalled libraries and
+  bundled MinGit for Git operations; `push`/`pull`/`fetch`
+  still require a remote repository and network access.
 - Not tested on Windows versions older than 10.
 - Paths containing spaces or parentheses (e.g.
   `varhammer-portable (11)`) can break external process
@@ -432,3 +482,9 @@ Project licensed under GPLv3+.
   `vh-setup-package-system`), and extends the build with
   `elpa-source/`, `local-elpa-source/` and steps
   `[5/13]`–`[6/13]` in `build-varhammer.ps1`.
+- Version 1.3.1 bundles portable MinGit (Git for Windows)
+  via `git-source/` → `git/` (build step `[4/14]`),
+  rebalances step numbering to `[1/14]`–`[14/14]`
+  (shifting `elpa-source/` and `local-elpa-source/` to
+  `[6/14]` and `[7/14]`), and makes Magit fully
+  autonomous on USB builds without system Git.

@@ -1,4 +1,4 @@
-# .gitignore — varhammer 1.3.0 "Midnight"
+# .gitignore — varhammer 1.3.1 "Midnight"
 # Exclude build artifacts and temporary files from version control.
 # Sources only: distribution binaries hosted in GitHub Releases.
 
@@ -14,6 +14,7 @@
 # Build artifacts - DO NOT commit
 varhammer/
 tmp_download/
+git-source/
 emacs-source/
 sbcl-source/
 slime-source/
